@@ -5,3 +5,7 @@ video
 .tmp-frames
 *.mov
 *.mp4
+.vercel
+license-codes*.csv
+license-codes*.txt
+license-codes*.pdf
