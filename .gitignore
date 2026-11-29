@@ -3,9 +3,12 @@ dist
 .DS_Store
 video 
 .tmp-frames
+.tmp-*
 *.mov
 *.mp4
 .vercel
-license-codes*.csv
-license-codes*.txt
-license-codes*.pdf
+.env*
+*.pem
+*.key
+license-codes*
+LICENSE-CODES*
