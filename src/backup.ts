@@ -11,8 +11,6 @@ export type BackupTarget = "app" | "desktop" | "gdrive" | "icloud";
 export type BackupFile = {
   kind: "adhd-budget-backup";
   version: 1;
-  /** @deprecated kept optional for old backup files */
-  licenseCode?: string;
   savedAt: string;
   state: State;
 };
@@ -105,10 +103,10 @@ export function parseBackup(raw: unknown): BackupFile | null {
   const data = raw as Partial<BackupFile> & { state?: State };
   if (data.state && typeof data.state === "object") {
     if (data.kind && data.kind !== "adhd-budget-backup") return null;
+    // Ignore legacy licenseCode fields if present in old backup files.
     return {
       kind: "adhd-budget-backup",
       version: 1,
-      licenseCode: typeof data.licenseCode === "string" ? data.licenseCode : undefined,
       savedAt: typeof data.savedAt === "string" ? data.savedAt : new Date().toISOString(),
       state: data.state,
     };

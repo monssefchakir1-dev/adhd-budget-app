@@ -9,8 +9,9 @@ alwaysApply: true
 - GitHub: `monssefchakir1-dev/adhd-budget-app`
 - Vercel: `adhd-budget-app`
 - URL: https://adhd-budget-app.vercel.app
-- Edition: **Full** (license/trial product — not the Demo)
+- Edition: **Full** (immediate access — no license/trial gate)
+- Never reintroduce license codes, trial timers, or activation screens
 - Never copy changes into `adhd-budget-demo` unless explicitly requested
-- Ignore `.tmp-*`, video exports, license-code files
+- Ignore `.tmp-*`, video exports, license-code archive files (do not delete archives)
 - After eligible changes: build → commit → push → verify Vercel
 - Author: `Monssef Chakir <monssefchakir1@gmail.com>`
