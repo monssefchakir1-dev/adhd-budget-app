@@ -2050,28 +2050,44 @@ input, select, textarea {
 }
 .answer-slip-art {
   position: absolute;
-  left: -28px;
-  top: 8px;
+  left: -10px;
+  top: -8px;
   width: 250px;
-  height: calc(100% + 8px);
+  height: calc(100% + 20px);
   pointer-events: none;
   z-index: 0;
   overflow: visible;
 }
-.answer-slip-pages {
+.answer-slip-sheet {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
   display: block;
-  filter: drop-shadow(0 10px 14px rgba(80, 40, 80, 0.16));
+  border-radius: 32px;
+  box-shadow: 0 12px 18px rgba(80, 40, 80, 0.18);
+}
+.answer-slip-sheet-back {
+  left: 50px;
+  top: -6px;
+  width: 178px;
+  height: 242px;
+  background: #c49dce;
+  border-radius: 40px 36px 32px 34px;
+  transform: rotate(-16deg);
+}
+.answer-slip-sheet-front {
+  left: -2px;
+  top: 40px;
+  width: 206px;
+  height: 380px;
+  background: #e4c8ea;
+  border-radius: 44px 38px 36px 42px;
+  transform: rotate(-12deg);
 }
 .answer-slip-calc {
   position: absolute;
-  left: 38px;
-  top: 150px;
-  width: 58px;
-  height: 86px;
+  left: 22px;
+  top: 154px;
+  width: 86px;
+  height: 122px;
   display: block;
 }
 .answer-slip-card {
@@ -2117,30 +2133,19 @@ input, select, textarea {
 }
 .answer-slip-banner {
   position: relative;
-  width: calc(100% + 92px);
-  min-height: 142px;
+  width: calc(100% + 118px);
+  min-height: 148px;
   display: grid;
   place-items: center;
-  margin: 0 -8px 0 -84px;
+  margin: 0 30px 0 -82px;
   overflow: visible;
 }
 .answer-slip-ribbon-svg {
   position: absolute;
-  left: 0;
-  right: 56px;
-  top: 12px;
-  width: calc(100% - 56px);
-  height: 118px;
-  filter: drop-shadow(0 7px 8px rgba(70, 16, 40, 0.16));
-  pointer-events: none;
-}
-.answer-slip-ribbon-fold {
-  position: absolute;
-  right: 8px;
-  top: 12px;
-  width: 70px;
-  height: 118px;
-  filter: drop-shadow(0 7px 8px rgba(70, 16, 40, 0.18));
+  inset: 8px 0 4px;
+  width: 100%;
+  height: calc(100% - 12px);
+  filter: drop-shadow(0 8px 10px rgba(70, 16, 40, 0.2));
   pointer-events: none;
 }
 .answer-slip-banner .money {
@@ -2156,24 +2161,24 @@ input, select, textarea {
   left: 78px;
   top: 50%;
   z-index: 3;
-  width: 54px;
-  height: 198px;
+  width: 56px;
+  height: 158px;
   transform: translateY(-50%);
-  border-radius: 26px;
-  background: linear-gradient(180deg, #f6c7ba 0%, #efb0a0 100%);
-  box-shadow: inset 0 0 0 2px #e0a090, 0 8px 12px rgba(90, 30, 50, 0.16);
+  border-radius: 27px;
+  background: linear-gradient(180deg, #f6c4b6 0%, #eca898 100%);
+  box-shadow: inset 0 0 0 2px #de9a8a, 0 8px 14px rgba(90, 30, 50, 0.18);
   pointer-events: none;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 0;
+  padding: 16px 0;
 }
 .answer-slip-strap i {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #f8e0a4, #d0923e 68%);
+  background: radial-gradient(circle at 35% 30%, #f6dc9a, #d0923e 68%);
   box-shadow: 0 1px 2px rgba(90, 40, 20, 0.28);
 }
 .answer-slip-desc {
@@ -2334,8 +2339,8 @@ input, select, textarea {
   .answer-slip-banner { width: calc(100% + 28px); margin: 2px -6px 2px -22px; }
   .answer-slip-strap { left: 24px; }
   .answer-slip-banner .money { margin-left: 10px; }
-  .answer-slip-art { left: -8px; width: 190px; }
-  .answer-slip-calc { left: 18px; top: 132px; width: 48px; }
+  .answer-slip-sheet-front { width: 150px; height: 320px; }
+  .answer-slip-calc { left: 14px; width: 72px; }
 }
 
 @media (max-width: 900px) {
@@ -2405,8 +2410,7 @@ input, select, textarea {
   .answer-slip-art { display: none; }
   .answer-slip-card { margin-left: 0; padding: 18px 16px; min-height: 0; }
   .answer-slip-banner { width: calc(100% + 8px); margin: 0 -4px; min-height: 96px; }
-  .answer-slip-ribbon-svg { right: 26px; width: calc(100% - 26px); top: 8px; height: calc(100% - 16px); }
-  .answer-slip-ribbon-fold { top: 8px; width: 36px; height: calc(100% - 16px); }
+  .answer-slip-ribbon-svg { inset: 8px 0 4px; width: 100%; height: calc(100% - 12px); }
   .answer-slip-strap { height: 78px; width: 28px; left: 10px; padding: 12px 0; }
   .answer-slip-banner .money { font-size: 2rem; margin-left: 6px; }
   .answer-slip-desc { max-width: 36ch; }
