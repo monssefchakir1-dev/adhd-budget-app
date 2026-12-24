@@ -55,6 +55,108 @@ const INCOME_PRESETS: { id: string; label: Msg; monthly: boolean }[] = [
 const TABS = ["Setup", "Today", "Home", "Calendar", "Goals", "Savings", "Debt", "Envelopes", "Yearly review", "Transaction log", "Settings"] as const;
 type Tab = (typeof TABS)[number];
 
+function NavGlyph({ name }: { name: Tab | "track" }) {
+  const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  if (name === "track") {
+    return (
+      <svg className="nav-glyph" {...common}>
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+    );
+  }
+  if (name === "Setup") {
+    return (
+      <svg className="nav-glyph" {...common}>
+        <circle cx="12" cy="12" r="3" />
+        <path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6.1 6.1l1.6 1.6M16.3 16.3l1.6 1.6M17.9 6.1l-1.6 1.6M7.7 16.3l-1.6 1.6" />
+      </svg>
+    );
+  }
+  if (name === "Today") {
+    return (
+      <svg className="nav-glyph" {...common}>
+        <path d="M4 11.5 12 5l8 6.5V20H4z" />
+        <path d="M10 20v-6h4v6" />
+      </svg>
+    );
+  }
+  if (name === "Home") {
+    return (
+      <svg className="nav-glyph" {...common}>
+        <rect x="4" y="4" width="7" height="7" rx="1.4" />
+        <rect x="13" y="4" width="7" height="7" rx="1.4" />
+        <rect x="4" y="13" width="7" height="7" rx="1.4" />
+        <rect x="13" y="13" width="7" height="7" rx="1.4" />
+      </svg>
+    );
+  }
+  if (name === "Calendar") {
+    return (
+      <svg className="nav-glyph" {...common}>
+        <rect x="4" y="5" width="16" height="15" rx="2" />
+        <path d="M8 3.5v3M16 3.5v3M4 10h16" />
+      </svg>
+    );
+  }
+  if (name === "Goals") {
+    return (
+      <svg className="nav-glyph" {...common}>
+        <circle cx="12" cy="12" r="8" />
+        <circle cx="12" cy="12" r="4.2" />
+        <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  if (name === "Savings") {
+    return (
+      <svg className="nav-glyph" {...common}>
+        <ellipse cx="12" cy="8" rx="6.5" ry="2.4" />
+        <path d="M5.5 8v3.2c0 1.3 2.9 2.4 6.5 2.4s6.5-1.1 6.5-2.4V8" />
+        <path d="M5.5 11.2v3.2c0 1.3 2.9 2.4 6.5 2.4s6.5-1.1 6.5-2.4v-3.2" />
+        <path d="M5.5 14.4V18c0 1.3 2.9 2.4 6.5 2.4s6.5-1.1 6.5-2.4v-3.6" />
+      </svg>
+    );
+  }
+  if (name === "Debt") {
+    return (
+      <svg className="nav-glyph" {...common}>
+        <rect x="3.5" y="7" width="17" height="11" rx="2" />
+        <path d="M3.5 11h17" />
+        <path d="M7 15h4" />
+      </svg>
+    );
+  }
+  if (name === "Envelopes") {
+    return (
+      <svg className="nav-glyph" {...common}>
+        <rect x="3.5" y="6" width="17" height="12" rx="2" />
+        <path d="m4.2 7.4 7.8 6 7.8-6" />
+      </svg>
+    );
+  }
+  if (name === "Yearly review") {
+    return (
+      <svg className="nav-glyph" {...common}>
+        <path d="M5 19V10M10 19V6M15 19v-7M20 19V8" />
+      </svg>
+    );
+  }
+  if (name === "Transaction log") {
+    return (
+      <svg className="nav-glyph" {...common}>
+        <path d="M7 4.5h10a2 2 0 0 1 2 2V20l-3-1.6L13 20l-3-1.6L7 20V6.5a2 2 0 0 1 2-2z" />
+        <path d="M9.5 9h5M9.5 12.5h5" />
+      </svg>
+    );
+  }
+  return (
+    <svg className="nav-glyph" {...common}>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6.1 6.1l1.6 1.6M16.3 16.3l1.6 1.6M17.9 6.1l-1.6 1.6M7.7 16.3l-1.6 1.6" />
+    </svg>
+  );
+}
+
 const SectionEditContext = createContext(false);
 function useSectionEdit() {
   return useContext(SectionEditContext);
@@ -69,8 +171,6 @@ export function App() {
   const [open, setOpen] = useState(false);
   const [sectionEdit, setSectionEdit] = useState(false);
   const [pageMenuOpen, setPageMenuOpen] = useState(false);
-  const today = snapshot(state, TODAY.year, TODAY.month);
-
   useEffect(() => {
     setSectionEdit(false);
     setPageMenuOpen(false);
@@ -86,14 +186,27 @@ export function App() {
   return (
     <div className={`${state.night ? "night app" : "app"} color-${state.colorway}`} dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
       <nav className="side" aria-label="Planner">
-        <div className={`grade ${today.score}`} aria-label={today.score}>{today.score}</div>
-        <p className="score-label">{t(lang, "scoreLabel")}</p>
-        <button className="track" type="button" onClick={() => setOpen(true)}>{t(lang, "trackSpending")}</button>
+        <div className="brand">
+          <AvatarPhoto className="side-avatar" />
+          <p className="brand-name">
+            <span>ADHD</span>
+            <span>Budget Planner</span>
+          </p>
+          <span className="brand-rule" aria-hidden="true" />
+        </div>
+        <button className="track" type="button" onClick={() => setOpen(true)}>
+          <span>{t(lang, "trackSpending")}</span>
+        </button>
         {TABS.map((item) => (
           <button key={item} type="button" className={item === tab ? "current" : ""} onClick={() => setTab(item)}>
-            {tabLabel(lang, item)}
+            <NavGlyph name={item} />
+            <span>{tabLabel(lang, item)}</span>
           </button>
         ))}
+        <svg className="side-wave" viewBox="0 0 232 120" aria-hidden="true">
+          <path d="M0 58c42-28 78-8 116 6 38 14 74 8 116-18v74H0z" fill="#4a1638" />
+          <path d="M0 78c48-22 86-4 124 8 36 12 70 4 108-16v50H0z" fill="#5c2044" />
+        </svg>
       </nav>
       <main className="page">
         <div className="page-toolbar">
@@ -147,7 +260,7 @@ export function App() {
   );
 }
 
-function AvatarPhoto() {
+function AvatarPhoto({ className = "" }: { className?: string }) {
   const { state, setPhoto } = useBudget();
   const lang = state.language;
   const [busy, setBusy] = useState(false);
@@ -168,7 +281,7 @@ function AvatarPhoto() {
   };
   return (
     <label
-      className={`avatar${busy ? " busy" : ""}`}
+      className={`avatar${className ? ` ${className}` : ""}${busy ? " busy" : ""}`}
       title={state.photo ? t(lang, "changePhoto") : t(lang, "addPhoto")}
       aria-busy={busy}
     >
@@ -186,7 +299,6 @@ function Today() {
   const pot = potFor(state, TODAY.year, TODAY.month);
   const monthlyIncome = monthlyIncomeFor(state, TODAY.year, TODAY.month);
   const monthlySpend = figures.paidSoFar;
-  const paycheckLeft = Math.max(0, pot - figures.paidSoFar);
   const deviceNow = new Date();
   const weekday = deviceNow.toLocaleDateString(localeTag[lang], { weekday: "short" });
   const monthLabel = deviceNow.toLocaleDateString(localeTag[lang], { month: "short" });
@@ -196,95 +308,170 @@ function Today() {
     month: "long",
     day: "numeric",
   });
+  const hasBudget = monthlyIncome !== 0 || pot !== 0;
+  const greeting = state.name
+    ? `${t(lang, "hi")} ${state.name}${lang === "en" ? " !" : ""}`
+    : `${t(lang, "hi")}${lang === "en" ? " !" : ""}`;
   return (
     <div className="premium-page today-premium">
       <header className="premium-hero today-hero">
         <div className="today-hero-top">
           <div className="greeting">
             <AvatarPhoto />
+            <span className="today-hero-rule" aria-hidden="true" />
             <div>
               <p className="home-kicker">{t(lang, "today")}</p>
-              <h1>
-                {t(lang, "hi")}
-                {state.name ? `, ${state.name}` : ""}
-              </h1>
+              <h1>{greeting}</h1>
+              <p className="lede">{t(lang, "calmLook")}</p>
             </div>
           </div>
-          <time className="today-date-chip" dateTime={isoDate(TODAY.year, TODAY.month, TODAY.day)} title={fullDate}>
+          <time className="today-date-chip" dateTime={isoDate(deviceNow.getFullYear(), deviceNow.getMonth() + 1, dayNum)} title={fullDate}>
             <span className="today-date-weekday">{weekday}</span>
             <span className="today-date-day">{dayNum}</span>
             <span className="today-date-month">{monthLabel}</span>
           </time>
         </div>
-        <div className="today-hero-copy">
-          <p className="lede">{t(lang, "calmLook")}</p>
-          {pot !== 0 && (
-            <p className="fine">
-              {t(lang, "potPreview")}: {money(pot)} · {t(lang, "paycheckDay")} {state.paycheckDay} · {t(lang, "leftToUse")}:{" "}
-              {money(paycheckLeft)}
-            </p>
-          )}
-        </div>
       </header>
 
-      <div className="home-kpis two">
-        <article className="home-kpi tone-in">
-          <p className="meta">{t(lang, "monthlyIncome")}</p>
-          <p className="money">{money(monthlyIncome)}</p>
-          <p className="fine">{t(lang, "monthlyIncomeSub")}</p>
-        </article>
-        <article className="home-kpi tone-out">
-          <p className="meta">{t(lang, "monthlySpend")}</p>
-          <p className="money">{money(monthlySpend)}</p>
-          <p className="fine">{t(lang, "monthlyExpensesSub")}</p>
-        </article>
+      <div className="today-board">
+        <section className="answer-slip" aria-label={t(lang, "answerSlip")}>
+          <div className="answer-slip-art" aria-hidden="true">
+            <span className="answer-slip-sheet answer-slip-sheet-back" />
+            <span className="answer-slip-sheet answer-slip-sheet-front" />
+            <svg className="answer-slip-calc" viewBox="0 0 92 130" fill="none">
+              <rect x="4" y="4" width="74" height="74" rx="15" fill="#f4e8f6" stroke="#5a2450" strokeWidth="5" />
+              <rect x="17" y="16" width="48" height="14" rx="4" fill="#5a2450" opacity="0.72" />
+              <circle cx="23" cy="46" r="4.2" fill="#5a2450" />
+              <circle cx="41" cy="46" r="4.2" fill="#5a2450" />
+              <circle cx="59" cy="46" r="4.2" fill="#5a2450" />
+              <circle cx="23" cy="63" r="4.2" fill="#5a2450" />
+              <circle cx="41" cy="63" r="4.2" fill="#5a2450" />
+              <circle cx="59" cy="63" r="4.2" fill="#5a2450" />
+              <rect x="6" y="94" width="70" height="7" rx="3.5" fill="#5a2450" opacity="0.5" />
+              <rect x="6" y="112" width="44" height="7" rx="3.5" fill="#5a2450" opacity="0.34" />
+            </svg>
+          </div>
+          <div className="answer-slip-card">
+            <p className="answer-slip-title">
+              <span />
+              {t(lang, "answerSlip")}
+              <span />
+            </p>
+            <p className="answer-slip-kicker">{t(lang, "estimatedLeft")}</p>
+            <div className="answer-slip-banner">
+                <svg className="answer-slip-ribbon-svg" viewBox="0 0 820 120" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M8 24 L36 18 L36 104 L8 96 Z" fill="#4a1430" />
+                  <path d="M22 18 H736 L724 102 H22 Z" fill="#5c163a" />
+                  <path d="M22 18 H736 L730 30 H22 Z" fill="#7a2850" opacity="0.32" />
+                  <path d="M22 94 H726 L724 102 L712 114 H28 Z" fill="#3a0f26" opacity="0.7" />
+                  <path d="M724 18 L782 14 L812 36 L780 58 L812 84 L786 106 L724 102 Z" fill="#5c163a" />
+                  <path d="M782 14 L812 36 L780 58 L788 34 Z" fill="#7a2850" opacity="0.42" />
+                  <path d="M780 58 L812 84 L786 106 L724 102 L742 78 Z" fill="#4a1430" />
+                  <path d="M724 102 H786 L770 116 L716 118 L708 108 Z" fill="#3a0f26" opacity="0.72" />
+                  <path d="M736 20 L728 102" stroke="#2c0a1e" strokeWidth="2.4" opacity="0.28" />
+                </svg>
+              <p className="money">{money(figures.safe)}</p>
+              <span className="answer-slip-strap" aria-hidden="true">
+                <i />
+                <i />
+              </span>
+            </div>
+            <p className="answer-slip-desc">{t(lang, "estimatedLeftSub")}</p>
+            {!hasBudget && (
+              <p className="answer-slip-empty">
+                <span className="answer-slip-info" aria-hidden="true">i</span>
+                {t(lang, "addBudgetEstimate")}
+              </p>
+            )}
+          </div>
+        </section>
+
+        <div className="today-stat-stack">
+          <article className="home-kpi today-stat tone-in">
+            <span className="today-stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                <ellipse cx="9" cy="6.2" rx="5.2" ry="2.1" />
+                <path d="M3.8 6.2v2.5c0 1.16 2.33 2.1 5.2 2.1s5.2-.94 5.2-2.1V6.2" />
+                <path d="M3.8 8.7v2.5c0 1.16 2.33 2.1 5.2 2.1s5.2-.94 5.2-2.1V8.7" />
+                <path d="M3.8 11.2v2.5c0 1.16 2.33 2.1 5.2 2.1s5.2-.94 5.2-2.1v-2.5" />
+                <ellipse cx="16.4" cy="12.4" rx="4.4" ry="1.8" />
+                <path d="M12 12.4v2.4c0 1 1.97 1.8 4.4 1.8s4.4-.8 4.4-1.8v-2.4" />
+                <path d="M12 14.8v2.3c0 1 1.97 1.8 4.4 1.8s4.4-.8 4.4-1.8v-2.3" />
+              </svg>
+            </span>
+            <div>
+              <p className="meta">{t(lang, "monthlyIncome")}</p>
+              <p className="money">{money(monthlyIncome)}</p>
+              <p className="fine">{t(lang, "monthlyIncomeSub")}</p>
+            </div>
+          </article>
+          <article className="home-kpi today-stat tone-out">
+            <span className="today-stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                <path d="M4 9.2h13.4A2.6 2.6 0 0 1 20 11.8v5.6A2.6 2.6 0 0 1 17.4 20H6.6A2.6 2.6 0 0 1 4 17.4z" />
+                <path d="M4.2 9.4c.4-2.4 2.2-4.4 4.6-4.8 1.5-.3 2.6.8 3 2.2" />
+                <path d="M15.2 13.2h4.6v3.2h-4.6a1.6 1.6 0 0 1 0-3.2z" />
+              </svg>
+            </span>
+            <div>
+              <p className="meta">{t(lang, "monthlySpend")}</p>
+              <p className="money">{money(monthlySpend)}</p>
+              <p className="fine">{t(lang, "monthlyExpensesSub")}</p>
+            </div>
+          </article>
+          <article className="home-kpi today-stat">
+            <span className="today-stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                <rect x="4" y="5.5" width="16" height="14.5" rx="2.2" />
+                <path d="M8 3.6v3.4M16 3.6v3.4M4 10.2h16" />
+              </svg>
+            </span>
+            <div>
+              <p className="meta">{t(lang, "dueThisMonth")}</p>
+              <p className="money">{money(figures.dueThisMonth)}</p>
+              <p className="fine">{t(lang, "thisMonthPayment")}</p>
+            </div>
+          </article>
+        </div>
       </div>
 
-      <div className="home-kpis">
-        <article className="home-kpi accent">
-          <p className="meta">{t(lang, "safeToSpend")}</p>
-          <p className="money">{money(figures.safe)}</p>
-          <p className="fine">{t(lang, "leftToUse")}</p>
-        </article>
-        <article className="home-kpi">
-          <p className="meta">{t(lang, "leftToSave")}</p>
-          <p className="money">{money(figures.leftToSave)}</p>
-          <p className="fine">{t(lang, "stillOpen")}</p>
-        </article>
-        <article className="home-kpi">
-          <p className="meta">{t(lang, "dueThisMonth")}</p>
-          <p className="money">{money(figures.dueThisMonth)}</p>
-          <p className="fine">{t(lang, "thisMonthPayment")}</p>
-        </article>
-      </div>
-
-      <section className="premium-panel">
-        <div className="premium-panel-head">
+      <section className="premium-panel today-coming">
+        <div className="today-coming-head">
+          <span className="today-coming-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <rect x="4" y="5" width="16" height="15" rx="2" />
+              <path d="M8 3.5v3M16 3.5v3M4 10h16" />
+              <path d="m9 15 2 2 4-4" />
+            </svg>
+          </span>
+          <span className="today-coming-rule" aria-hidden="true" />
           <h2>{t(lang, "comingUp")}</h2>
+          {rows.length === 0 && <p className="lede">{t(lang, "nothingComingUp")}</p>}
         </div>
-        {rows.length === 0 && <p className="lede">{t(lang, "nothingComingUp")}</p>}
-        <div className="today-upcoming">
-          {rows.map((row) => {
-            const badge =
-              row.urgency === "overdue" ? t(lang, "overdue") : row.urgency === "soon" ? t(lang, "dueSoon") : t(lang, "later");
-            return (
-              <div className="premium-item today-row" key={row.id}>
-                <span className="subline today-row-date">
-                  {monthShort(lang, row.month)} {row.dueDay}
-                </span>
-                <span className="today-row-body">
-                  <span className="who">{row.name}</span>
-                  <p className="subline">
-                    {row.kind === "debt" ? t(lang, "min") : t(lang, "plan")} {money(row.plan)} · {t(lang, "paid")} {money(row.paid)} ·{" "}
-                    {t(lang, "left")} {money(row.left)}
-                    {row.kind === "debt" ? ` · ${t(lang, "debt")}` : ""}
-                  </p>
-                </span>
-                <span className={row.urgency}>{badge}</span>
-              </div>
-            );
-          })}
-        </div>
+        {rows.length > 0 && (
+          <div className="today-upcoming">
+            {rows.map((row) => {
+              const badge =
+                row.urgency === "overdue" ? t(lang, "overdue") : row.urgency === "soon" ? t(lang, "dueSoon") : t(lang, "later");
+              return (
+                <div className="premium-item today-row" key={row.id}>
+                  <span className="subline today-row-date">
+                    {monthShort(lang, row.month)} {row.dueDay}
+                  </span>
+                  <span className="today-row-body">
+                    <span className="who">{row.name}</span>
+                    <p className="subline">
+                      {row.kind === "debt" ? t(lang, "min") : t(lang, "plan")} {money(row.plan)} · {t(lang, "paid")} {money(row.paid)} ·{" "}
+                      {t(lang, "left")} {money(row.left)}
+                      {row.kind === "debt" ? ` · ${t(lang, "debt")}` : ""}
+                    </p>
+                  </span>
+                  <span className={row.urgency}>{badge}</span>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </section>
     </div>
   );
