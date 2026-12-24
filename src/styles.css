@@ -71,10 +71,10 @@ h1, h2, h3, .money, .grade {
   --nav-bg: #ead4d1;
   --nav-text: #35272b;
   --nav-btn: var(--accent);
-  --tone-in: #eef5e8;
-  --tone-out: #fdeceb;
-  --tone-in-night: #2a3a28;
-  --tone-out-night: #5a3038;
+  --tone-in: #f8cfc4;
+  --tone-out: #e6d6f0;
+  --tone-in-night: #4a3040;
+  --tone-out-night: #3d3148;
   --nav-bg: #380f2c;
   --nav-text: #f8ebe6;
   --nav-btn: #f1978a;
@@ -94,10 +94,10 @@ h1, h2, h3, .money, .grade {
   --accent-mid: #c85d7b;
   --accent-soft: #651f39;
   --premium: #651f39;
-  --tone-in: #eef5e8;
-  --tone-out: #fdeceb;
-  --tone-in-night: #2a3a28;
-  --tone-out-night: #5a3038;
+  --tone-in: #f8cfc4;
+  --tone-out: #e6d6f0;
+  --tone-in-night: #4a3040;
+  --tone-out-night: #3d3148;
 }
 .color-blush {
   --accent: #d4788a;
@@ -373,7 +373,7 @@ h2 { margin: 0; font-size: 28px; color: var(--text); }
 .meta { margin: 0; font-size: 13px; font-weight: 600; color: var(--text-muted); }
 .money { margin: 8px 0 0; font-size: 28px; color: var(--text); overflow-wrap: anywhere; }
 .night .money { color: var(--text); }
-.fine { margin: 6px 0 0; font-size: 12px; color: #6e4a3a; }
+.fine { margin: 6px 0 0; font-size: 12px; color: var(--text-muted); }
 
 .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
@@ -381,7 +381,7 @@ h2 { margin: 0; font-size: 28px; color: var(--text); }
   border: 0;
   border-radius: 999px;
   background: #fff1f0;
-  color: #322514;
+  color: var(--text);
   padding: 8px 14px;
   font-size: 13px;
   font-weight: 600;
@@ -422,7 +422,7 @@ h2 { margin: 0; font-size: 28px; color: var(--text); }
 .night .row { border-top-color: #5a4230; }
 
 .who { font-weight: 600; font-size: 15px; }
-.subline { margin: 0; font-size: 12px; color: #5a3728; overflow-wrap: anywhere; }
+.subline { margin: 0; font-size: 12px; color: var(--text-muted); overflow-wrap: anywhere; }
 .soon, .later, .overdue {
   justify-self: end;
   border-radius: 999px;
@@ -444,9 +444,9 @@ h2 { margin: 0; font-size: 28px; color: var(--text); }
   display: grid;
   gap: 8px;
 }
-.signed-field .meta { margin: 0; font-size: 13px; font-weight: 600; color: #5a3728; }
+.signed-field .meta { margin: 0; font-size: 13px; font-weight: 600; color: var(--text); }
 .night .signed-field .meta { color: #fbcbc9; }
-label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: #5a3728; }
+label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text); }
 input, select {
   width: 100%;
   border: 1px solid #f0a8a6;
@@ -2425,4 +2425,74 @@ input, select, textarea {
   .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shade { padding: 12px; }
   .window, .sheet, .premium-sheet { width: 100%; }
+}
+
+/* Shared peach / ivory / lavender cards on every section. Today keeps its own stat fills. */
+.home-premium .home-kpi:not(.accent):not(.tone-in):not(.tone-out):nth-child(3n + 1),
+.premium-page:not(.today-premium) .home-kpi:not(.accent):not(.tone-in):not(.tone-out):nth-child(3n + 1) {
+  background: #f8cfc4;
+}
+.home-premium .home-kpi:not(.accent):not(.tone-in):not(.tone-out):nth-child(3n + 2),
+.premium-page:not(.today-premium) .home-kpi:not(.accent):not(.tone-in):not(.tone-out):nth-child(3n + 2) {
+  background: #e6d6f0;
+}
+.home-premium .home-kpi:not(.accent):not(.tone-in):not(.tone-out):nth-child(3n),
+.premium-page:not(.today-premium) .home-kpi:not(.accent):not(.tone-in):not(.tone-out):nth-child(3n) {
+  background: #fde4dc;
+}
+.yearly-premium .home-kpi.tone-in,
+.home-kpi.tone-in {
+  background: var(--tone-in);
+}
+.yearly-premium .home-kpi.tone-out,
+.home-kpi.tone-out {
+  background: var(--tone-out);
+}
+.pill:not(.on),
+.ghost,
+.choices button:not(.on),
+.actions button:not(.add) {
+  color: var(--text);
+}
+.premium-hero,
+.home-hero,
+.premium-panel,
+.premium-item,
+.home-progress,
+.home-premium .donut-card,
+.card {
+  background: var(--ivory);
+}
+.window,
+.sheet,
+.premium-sheet {
+  background: var(--ivory);
+}
+.night .home-premium .home-kpi:not(.accent):not(.tone-in):not(.tone-out):nth-child(3n + 1),
+.night .premium-page:not(.today-premium) .home-kpi:not(.accent):not(.tone-in):not(.tone-out):nth-child(3n + 1) {
+  background: #4a3040;
+}
+.night .home-premium .home-kpi:not(.accent):not(.tone-in):not(.tone-out):nth-child(3n + 2),
+.night .premium-page:not(.today-premium) .home-kpi:not(.accent):not(.tone-in):not(.tone-out):nth-child(3n + 2) {
+  background: #3d3148;
+}
+.night .home-premium .home-kpi:not(.accent):not(.tone-in):not(.tone-out):nth-child(3n),
+.night .premium-page:not(.today-premium) .home-kpi:not(.accent):not(.tone-in):not(.tone-out):nth-child(3n) {
+  background: #4a3038;
+}
+.night .yearly-premium .home-kpi.tone-in,
+.night .home-kpi.tone-in { background: var(--tone-in-night); }
+.night .yearly-premium .home-kpi.tone-out,
+.night .home-kpi.tone-out { background: var(--tone-out-night); }
+.night .premium-hero,
+.night .home-hero,
+.night .premium-panel,
+.night .premium-item,
+.night .home-progress,
+.night .home-premium .donut-card,
+.night .card,
+.night .window,
+.night .sheet,
+.night .premium-sheet {
+  background: #3a2e33;
 }
