@@ -171,8 +171,6 @@ export function App() {
   const [open, setOpen] = useState(false);
   const [sectionEdit, setSectionEdit] = useState(false);
   const [pageMenuOpen, setPageMenuOpen] = useState(false);
-  const today = snapshot(state, TODAY.year, TODAY.month);
-
   useEffect(() => {
     setSectionEdit(false);
     setPageMenuOpen(false);
@@ -189,7 +187,7 @@ export function App() {
     <div className={`${state.night ? "night app" : "app"} color-${state.colorway}`} dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
       <nav className="side" aria-label="Planner">
         <div className="brand">
-          <div className={`grade ${today.score}`} aria-label={today.score}>{today.score}</div>
+          <AvatarPhoto className="side-avatar" />
           <p className="brand-name">
             <span>ADHD</span>
             <span>Budget Planner</span>
@@ -262,7 +260,7 @@ export function App() {
   );
 }
 
-function AvatarPhoto() {
+function AvatarPhoto({ className = "" }: { className?: string }) {
   const { state, setPhoto } = useBudget();
   const lang = state.language;
   const [busy, setBusy] = useState(false);
@@ -283,7 +281,7 @@ function AvatarPhoto() {
   };
   return (
     <label
-      className={`avatar${busy ? " busy" : ""}`}
+      className={`avatar${className ? ` ${className}` : ""}${busy ? " busy" : ""}`}
       title={state.photo ? t(lang, "changePhoto") : t(lang, "addPhoto")}
       aria-busy={busy}
     >
@@ -338,19 +336,19 @@ function Today() {
       <div className="today-board">
         <section className="answer-slip" aria-label={t(lang, "answerSlip")}>
           <div className="answer-slip-art" aria-hidden="true">
-            <svg viewBox="0 0 210 360" fill="none">
-              <rect x="22" y="54" width="128" height="262" rx="30" transform="rotate(-16 86 185)" fill="#c4a0d0" />
-              <rect x="34" y="30" width="138" height="284" rx="32" transform="rotate(-7 103 172)" fill="#e8d4ee" />
-              <rect x="64" y="96" width="62" height="62" rx="12" fill="#f7eef8" stroke="#6b3d68" strokeWidth="3.4" />
-              <rect x="76" y="108" width="38" height="12" rx="3" fill="#6b3d68" opacity="0.5" />
-              <circle cx="82" cy="134" r="3.3" fill="#6b3d68" />
-              <circle cx="95" cy="134" r="3.3" fill="#6b3d68" />
-              <circle cx="108" cy="134" r="3.3" fill="#6b3d68" />
-              <circle cx="82" cy="147" r="3.3" fill="#6b3d68" />
-              <circle cx="95" cy="147" r="3.3" fill="#6b3d68" />
-              <circle cx="108" cy="147" r="3.3" fill="#6b3d68" />
-              <rect x="62" y="176" width="68" height="6" rx="3" fill="#6b3d68" opacity="0.4" />
-              <rect x="62" y="192" width="50" height="6" rx="3" fill="#6b3d68" opacity="0.28" />
+            <svg viewBox="0 0 280 480" fill="none">
+              <rect x="18" y="70" width="186" height="360" rx="44" transform="rotate(-18 111 250)" fill="#c49dcf" />
+              <rect x="36" y="28" width="198" height="384" rx="48" transform="rotate(-8 135 220)" fill="#ead6f1" />
+              <rect x="78" y="138" width="98" height="98" rx="18" fill="#f7edf8" stroke="#5c2f58" strokeWidth="5.2" />
+              <rect x="98" y="154" width="58" height="18" rx="4" fill="#5c2f58" opacity="0.55" />
+              <circle cx="106" cy="196" r="5.2" fill="#5c2f58" />
+              <circle cx="127" cy="196" r="5.2" fill="#5c2f58" />
+              <circle cx="148" cy="196" r="5.2" fill="#5c2f58" />
+              <circle cx="106" cy="216" r="5.2" fill="#5c2f58" />
+              <circle cx="127" cy="216" r="5.2" fill="#5c2f58" />
+              <circle cx="148" cy="216" r="5.2" fill="#5c2f58" />
+              <rect x="82" y="258" width="96" height="8" rx="4" fill="#5c2f58" opacity="0.42" />
+              <rect x="82" y="280" width="70" height="8" rx="4" fill="#5c2f58" opacity="0.28" />
             </svg>
           </div>
           <div className="answer-slip-card">
@@ -362,10 +360,11 @@ function Today() {
             <div className="answer-slip-panel">
               <p className="answer-slip-kicker">{t(lang, "estimatedLeft")}</p>
               <div className="answer-slip-banner">
-                <svg className="answer-slip-ribbon-svg" viewBox="0 0 560 108" aria-hidden="true">
-                  <path d="M0 16 22 4h478l36 4-28 46 28 46-36 4H22L0 92z" fill="#5c183a" />
-                  <path d="M500 8h36l-28 46 28 46h-36l18-46z" fill="#3a0f24" />
-                  <path d="M0 16 22 4v100L0 92z" fill="#4a132e" />
+                <svg className="answer-slip-ribbon-svg" viewBox="0 0 560 120" aria-hidden="true">
+                  <path d="M18 22 42 6h430l46 8-30 46 30 46-46 8H42L18 98z" fill="#5a1538" />
+                  <path d="M472 14h46l-30 46 30 46h-46l22-46z" fill="#3a0d24" />
+                  <path d="M18 22 42 6v108L18 98z" fill="#47122c" />
+                  <path d="M472 14h18l-16 46 16 46h-18l16-46z" fill="#6d2146" opacity="0.55" />
                 </svg>
                 <p className="money">{money(figures.safe)}</p>
                 <span className="answer-slip-strap" aria-hidden="true">
@@ -388,12 +387,13 @@ function Today() {
           <article className="home-kpi today-stat tone-in">
             <span className="today-stat-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
-                <ellipse cx="8" cy="7.4" rx="4.6" ry="1.9" />
-                <path d="M3.4 7.4v2.8c0 1.05 2.06 1.9 4.6 1.9s4.6-.85 4.6-1.9V7.4" />
-                <path d="M3.4 10.2v2.8c0 1.05 2.06 1.9 4.6 1.9s4.6-.85 4.6-1.9v-2.8" />
-                <ellipse cx="16" cy="11.2" rx="4.6" ry="1.9" />
-                <path d="M11.4 11.2v2.8c0 1.05 2.06 1.9 4.6 1.9s4.6-.85 4.6-1.9v-2.8" />
-                <path d="M11.4 14v2.8c0 1.05 2.06 1.9 4.6 1.9s4.6-.85 4.6-1.9V14" />
+                <ellipse cx="9" cy="6.2" rx="5.2" ry="2.1" />
+                <path d="M3.8 6.2v2.5c0 1.16 2.33 2.1 5.2 2.1s5.2-.94 5.2-2.1V6.2" />
+                <path d="M3.8 8.7v2.5c0 1.16 2.33 2.1 5.2 2.1s5.2-.94 5.2-2.1V8.7" />
+                <path d="M3.8 11.2v2.5c0 1.16 2.33 2.1 5.2 2.1s5.2-.94 5.2-2.1v-2.5" />
+                <ellipse cx="16.4" cy="12.4" rx="4.4" ry="1.8" />
+                <path d="M12 12.4v2.4c0 1 1.97 1.8 4.4 1.8s4.4-.8 4.4-1.8v-2.4" />
+                <path d="M12 14.8v2.3c0 1 1.97 1.8 4.4 1.8s4.4-.8 4.4-1.8v-2.3" />
               </svg>
             </span>
             <div>
