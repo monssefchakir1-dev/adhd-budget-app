@@ -2050,34 +2050,60 @@ input, select, textarea {
 }
 .answer-slip-art {
   position: absolute;
-  left: -6px;
-  top: -12px;
-  width: 248px;
-  height: calc(100% + 24px);
+  left: -10px;
+  top: -8px;
+  width: 250px;
+  height: calc(100% + 20px);
   pointer-events: none;
   z-index: 0;
+  overflow: visible;
 }
-.answer-slip-art svg {
-  width: 100%;
-  height: 100%;
+.answer-slip-sheet {
+  position: absolute;
   display: block;
-  filter: drop-shadow(0 12px 20px rgba(80, 40, 80, 0.18));
+  border-radius: 32px;
+  box-shadow: 0 12px 18px rgba(80, 40, 80, 0.18);
+}
+.answer-slip-sheet-back {
+  left: 54px;
+  top: -4px;
+  width: 168px;
+  height: 236px;
+  background: #c49dce;
+  transform: rotate(-18deg);
+}
+.answer-slip-sheet-front {
+  left: 0;
+  top: 42px;
+  width: 196px;
+  height: 378px;
+  background: #e4c8ea;
+  transform: rotate(-11deg);
+}
+.answer-slip-calc {
+  position: absolute;
+  left: 22px;
+  top: 154px;
+  width: 86px;
+  height: 122px;
+  display: block;
 }
 .answer-slip-card {
   position: relative;
   z-index: 1;
-  margin-left: 156px;
+  margin-left: 142px;
   min-height: 456px;
-  background: #fdf3eb;
-  border: 1px solid rgba(196, 132, 118, 0.28);
-  border-radius: 34px;
-  padding: 22px 22px 20px;
+  background: #fceee6;
+  border: 1px solid rgba(196, 132, 118, 0.22);
+  border-radius: 36px;
+  padding: 26px 28px 28px;
   box-shadow: 0 16px 32px rgba(80, 30, 50, 0.12);
-  display: grid;
-  justify-items: stretch;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   text-align: center;
-  gap: 12px;
+  gap: 10px;
   overflow: visible;
 }
 .answer-slip-title {
@@ -2096,56 +2122,47 @@ input, select, textarea {
   background: #b0434c;
   border-radius: 99px;
 }
-.answer-slip-panel {
-  background: #f7d8cc;
-  border-radius: 28px;
-  padding: 20px 18px 18px;
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  overflow: visible;
-}
 .answer-slip-kicker {
-  margin: 2px 0 0;
+  margin: 0;
   font-family: Georgia, "Iowan Old Style", Palatino, serif;
-  font-size: 1.22rem;
+  font-size: 1.28rem;
   font-weight: 700;
   color: #3a102c;
 }
 .answer-slip-banner {
   position: relative;
-  width: calc(100% + 168px);
-  min-height: 156px;
+  width: calc(100% + 86px);
+  min-height: 148px;
   display: grid;
   place-items: center;
-  margin: 4px -78px 2px -90px;
+  margin: 0 -4px 0 -82px;
   overflow: visible;
 }
 .answer-slip-ribbon-svg {
   position: absolute;
-  inset: 8px 0;
+  inset: 8px 0 4px;
   width: 100%;
-  height: calc(100% - 16px);
-  filter: drop-shadow(0 12px 18px rgba(70, 16, 40, 0.24));
+  height: calc(100% - 12px);
+  filter: drop-shadow(0 10px 14px rgba(70, 16, 40, 0.22));
   pointer-events: none;
 }
 .answer-slip-banner .money {
   position: relative;
   z-index: 1;
-  margin: 0;
+  margin: 0 8px 0 24px;
   color: #fff8f4;
-  font-size: clamp(3.2rem, 5vw, 4.15rem);
+  font-size: clamp(3.3rem, 4.8vw, 4.2rem);
   font-weight: 700;
 }
 .answer-slip-strap {
   position: absolute;
-  left: 108px;
+  left: 78px;
   top: 50%;
-  z-index: 2;
-  width: 52px;
-  height: 148px;
+  z-index: 3;
+  width: 56px;
+  height: 158px;
   transform: translateY(-50%);
-  border-radius: 26px;
+  border-radius: 27px;
   background: linear-gradient(180deg, #f6c4b6 0%, #eca898 100%);
   box-shadow: inset 0 0 0 2px #de9a8a, 0 8px 14px rgba(90, 30, 50, 0.18);
   pointer-events: none;
@@ -2153,7 +2170,7 @@ input, select, textarea {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 0;
+  padding: 16px 0;
 }
 .answer-slip-strap i {
   width: 16px;
@@ -2163,17 +2180,19 @@ input, select, textarea {
   box-shadow: 0 1px 2px rgba(90, 40, 20, 0.28);
 }
 .answer-slip-desc {
-  margin: 4px 0 0;
+  margin: 0;
   font-style: italic;
   color: #4a1830;
-  max-width: 44ch;
+  max-width: none;
 }
 .answer-slip-empty {
-  margin: 4px 0 0;
+  margin: 0;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 8px 16px;
+  min-width: min(100%, 420px);
+  padding: 10px 22px;
   border-radius: 999px;
   background: #efd0ea;
   color: #4a1830;
@@ -2285,7 +2304,6 @@ input, select, textarea {
 .night .answer-slip-kicker,
 .night .answer-slip-desc { color: #fff6f2; }
 .night .answer-slip-card { background: #4a2c3c; }
-.night .answer-slip-panel { background: #3d2632; }
 .night .today-coming { background: #3a2a38; }
 .night .today-premium .today-stat.tone-in { background: #4a3040 !important; }
 .night .today-premium .today-stat.tone-out { background: #3d3148 !important; }
@@ -2315,9 +2333,12 @@ input, select, textarea {
 @media (max-width: 1100px) {
   .app { grid-template-columns: 200px minmax(0, 1fr); }
   .today-board { grid-template-columns: 1fr; }
-  .answer-slip-card { margin-left: 72px; }
-  .answer-slip-banner { width: calc(100% + 40px); margin: 4px -16px 2px -24px; }
-  .answer-slip-strap { left: 36px; }
+  .answer-slip-card { margin-left: 78px; }
+  .answer-slip-banner { width: calc(100% + 28px); margin: 2px -6px 2px -22px; }
+  .answer-slip-strap { left: 24px; }
+  .answer-slip-banner .money { margin-left: 10px; }
+  .answer-slip-sheet-front { width: 150px; height: 320px; }
+  .answer-slip-calc { left: 14px; width: 72px; }
 }
 
 @media (max-width: 900px) {
@@ -2386,11 +2407,12 @@ input, select, textarea {
   .today-board { grid-template-columns: 1fr; }
   .answer-slip-art { display: none; }
   .answer-slip-card { margin-left: 0; padding: 18px 16px; min-height: 0; }
-  .answer-slip-panel { padding: 14px 12px; }
-  .answer-slip-banner { width: calc(100% + 24px); margin: 0 -12px; min-height: 96px; }
-  .answer-slip-ribbon-svg { inset: 10px 0; height: calc(100% - 20px); }
+  .answer-slip-banner { width: calc(100% + 8px); margin: 0 -4px; min-height: 96px; }
+  .answer-slip-ribbon-svg { inset: 8px 0; height: calc(100% - 16px); }
   .answer-slip-strap { height: 78px; width: 28px; left: 10px; padding: 12px 0; }
-  .answer-slip-banner .money { font-size: 2rem; }
+  .answer-slip-banner .money { font-size: 2rem; margin-left: 6px; }
+  .answer-slip-desc { max-width: 36ch; }
+  .answer-slip-empty { min-width: 0; }
   .today-stat .meta { white-space: normal; }
   .today-coming-head { flex-wrap: wrap; }
   .today-coming-head h2 { border: 0; padding-right: 0; }
