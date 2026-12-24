@@ -1936,7 +1936,7 @@ input, select, textarea {
   border: 0;
   border-radius: 28px;
   box-shadow: 0 14px 28px rgba(90, 30, 50, 0.1);
-  padding: 20px 24px 18px;
+  padding: 18px 22px 18px;
 }
 .today-hero-top {
   display: grid;
@@ -1989,13 +1989,13 @@ input, select, textarea {
 }
 .today-hero .avatar-plus { font-size: 34px; }
 .today-date-chip {
-  min-width: 96px;
-  min-height: 112px;
-  padding: 0 0 10px;
+  min-width: 148px;
+  min-height: 150px;
+  padding: 0 0 14px;
   overflow: hidden;
   border: 0;
-  border-radius: 18px;
-  background: #fffdfb;
+  border-radius: 24px;
+  background: #fff8f4;
   box-shadow: 0 10px 22px rgba(90, 30, 50, 0.12);
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -2005,27 +2005,28 @@ input, select, textarea {
 }
 .today-date-weekday {
   width: 100%;
-  padding: 7px 8px 6px;
-  background: #d2746b;
+  padding: 12px 12px 10px;
+  background: #d77469;
   color: #fff;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.22em;
   text-align: center;
   text-transform: uppercase;
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-size: 0.92rem;
+  font-weight: 800;
 }
 .today-date-day {
   font-family: Georgia, "Iowan Old Style", Palatino, serif;
-  font-size: 2.45rem;
+  font-size: 3.55rem;
+  font-weight: 700;
   color: #3a102c;
-  padding: 8px 8px 0;
-  line-height: 1;
+  padding: 10px 8px 0;
+  line-height: 0.9;
   text-align: center;
 }
 .today-date-month {
   color: #3a102c;
   text-transform: capitalize;
-  font-size: 0.92rem;
+  font-size: 1.12rem;
   font-weight: 700;
   padding: 2px 8px 0;
   text-align: center;
@@ -2034,24 +2035,25 @@ input, select, textarea {
 
 .today-board {
   display: grid;
-  grid-template-columns: minmax(0, 1.42fr) minmax(280px, 0.78fr);
-  gap: 16px;
+  grid-template-columns: minmax(0, 1.42fr) minmax(340px, 1fr);
+  gap: 20px;
   align-items: stretch;
 }
 .today-stat-stack {
   height: 100%;
-  grid-auto-rows: 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
 }
 .answer-slip {
   position: relative;
-  min-height: 412px;
+  min-height: 456px;
+  overflow: visible;
 }
 .answer-slip-art {
   position: absolute;
-  left: -36px;
-  top: -28px;
-  width: 292px;
-  height: calc(100% + 56px);
+  left: -6px;
+  top: -12px;
+  width: 248px;
+  height: calc(100% + 24px);
   pointer-events: none;
   z-index: 0;
 }
@@ -2064,18 +2066,19 @@ input, select, textarea {
 .answer-slip-card {
   position: relative;
   z-index: 1;
-  margin-left: 158px;
-  min-height: 412px;
-  background: #f8e6d8;
-  border: 1px solid rgba(168, 92, 92, 0.12);
-  border-radius: 36px;
-  padding: 22px 24px 20px;
+  margin-left: 156px;
+  min-height: 456px;
+  background: #fdf3eb;
+  border: 1px solid rgba(196, 132, 118, 0.28);
+  border-radius: 34px;
+  padding: 22px 22px 20px;
   box-shadow: 0 16px 32px rgba(80, 30, 50, 0.12);
   display: grid;
   justify-items: stretch;
-  align-content: center;
+  align-content: start;
   text-align: center;
   gap: 12px;
+  overflow: visible;
 }
 .answer-slip-title {
   margin: 0;
@@ -2094,12 +2097,13 @@ input, select, textarea {
   border-radius: 99px;
 }
 .answer-slip-panel {
-  background: #f3d0c2;
+  background: #f7d8cc;
   border-radius: 28px;
-  padding: 18px 18px 16px;
+  padding: 20px 18px 18px;
   display: grid;
   justify-items: center;
-  gap: 10px;
+  gap: 12px;
+  overflow: visible;
 }
 .answer-slip-kicker {
   margin: 2px 0 0;
@@ -2110,11 +2114,12 @@ input, select, textarea {
 }
 .answer-slip-banner {
   position: relative;
-  width: min(100%, 580px);
-  min-height: 152px;
+  width: calc(100% + 168px);
+  min-height: 156px;
   display: grid;
   place-items: center;
-  margin: 4px 0 2px;
+  margin: 4px -78px 2px -90px;
+  overflow: visible;
 }
 .answer-slip-ribbon-svg {
   position: absolute;
@@ -2129,32 +2134,32 @@ input, select, textarea {
   z-index: 1;
   margin: 0;
   color: #fff8f4;
-  font-size: clamp(2.45rem, 3.8vw, 3.25rem);
+  font-size: clamp(3.2rem, 5vw, 4.15rem);
   font-weight: 700;
 }
 .answer-slip-strap {
   position: absolute;
-  left: 28px;
+  left: 108px;
   top: 50%;
   z-index: 2;
-  width: 40px;
+  width: 52px;
   height: 148px;
   transform: translateY(-50%);
-  border-radius: 22px;
-  background: linear-gradient(180deg, #f4c8ba 0%, #e8ae9e 100%);
-  box-shadow: inset 0 0 0 2px #e2a090, 0 8px 14px rgba(90, 30, 50, 0.18);
+  border-radius: 26px;
+  background: linear-gradient(180deg, #f6c4b6 0%, #eca898 100%);
+  box-shadow: inset 0 0 0 2px #de9a8a, 0 8px 14px rgba(90, 30, 50, 0.18);
   pointer-events: none;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 22px 0;
+  padding: 18px 0;
 }
 .answer-slip-strap i {
-  width: 12px;
-  height: 12px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #f4d48d, #c9923e 70%);
+  background: radial-gradient(circle at 35% 30%, #f6dc9a, #d0923e 68%);
   box-shadow: 0 1px 2px rgba(90, 40, 20, 0.28);
 }
 .answer-slip-desc {
@@ -2192,35 +2197,36 @@ input, select, textarea {
 }
 .today-stat {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: 124px minmax(0, 1fr);
   gap: 0;
   align-items: center;
-  min-height: 124px;
-  padding: 18px 20px 18px 6px;
-  border-radius: 24px;
+  min-height: 0;
+  height: 100%;
+  padding: 16px 22px 16px 4px;
+  border-radius: 28px;
   border: 1px solid rgba(92, 24, 58, 0.08);
   box-shadow: 0 10px 22px rgba(56, 15, 44, 0.08);
 }
-.today-stat > div { padding-left: 20px; }
+.today-stat > div { padding-left: 22px; }
 .today-stat .meta {
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   color: #3a102c;
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 800;
   white-space: nowrap;
 }
-.today-stat .money { margin-top: 4px; font-size: 2.15rem; color: #2a0c22; font-weight: 700; }
-.today-stat .fine { font-style: italic; margin-top: 3px; font-size: 0.92rem; color: #4a1830; }
+.today-stat .money { margin-top: 2px; font-size: 2.7rem; color: #2a0c22; font-weight: 700; line-height: 1; }
+.today-stat .fine { font-style: italic; margin-top: 6px; font-size: 1rem; color: #4a1830; }
 .today-stat-icon {
-  width: 96px;
-  height: 78px;
+  width: 124px;
+  height: 92px;
   display: grid;
   place-items: center;
   color: #6b2348;
-  border-right: 1.5px solid rgba(90, 30, 50, 0.28);
+  border-right: 1.5px solid #c98a80;
 }
-.today-stat-icon svg { width: 52px; height: 52px; }
+.today-stat-icon svg { width: 68px; height: 68px; }
 .today-premium .today-stat.tone-in,
 .today-stat.tone-in { background: #f8cfc4 !important; }
 .today-premium .today-stat.tone-out,
@@ -2229,44 +2235,47 @@ input, select, textarea {
 .today-stat:not(.tone-in):not(.tone-out) { background: #f8d4cc !important; }
 
 .today-coming {
-  background: #f3e6f2;
+  background: #f4e8f4;
   display: grid;
   gap: 12px;
   border-radius: 28px;
-  padding: 18px 22px;
+  padding: 18px 26px;
+  min-height: 108px;
+  align-content: center;
 }
 .today-coming-head {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   flex-wrap: nowrap;
 }
 .today-coming-rule {
-  width: 1px;
-  height: 34px;
-  background: rgba(90, 30, 50, 0.22);
-  flex: 0 0 1px;
+  width: 1.5px;
+  height: 48px;
+  background: rgba(90, 30, 50, 0.28);
+  flex: 0 0 1.5px;
 }
 .today-coming-head h2 {
   margin: 0;
-  font-size: 1.7rem;
+  font-size: 2.35rem;
   padding: 0;
   border: 0;
   white-space: nowrap;
+  color: #3a102c;
 }
-.today-coming-head .lede { margin: 0; font-style: italic; font-size: 1rem; }
+.today-coming-head .lede { margin: 0; font-style: italic; font-size: 1.12rem; color: #4a1830; }
 .today-coming-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
   display: grid;
   place-items: center;
   background: #fff8f4;
   color: #6b2348;
   box-shadow: 0 4px 10px rgba(90, 30, 50, 0.08);
-  flex: 0 0 52px;
+  flex: 0 0 58px;
 }
-.today-coming-icon svg { width: 28px; height: 28px; }
+.today-coming-icon svg { width: 32px; height: 32px; }
 
 .night .side-wave { opacity: 0.55; }
 .night .today-hero { background: #5a3044; }
@@ -2306,7 +2315,9 @@ input, select, textarea {
 @media (max-width: 1100px) {
   .app { grid-template-columns: 200px minmax(0, 1fr); }
   .today-board { grid-template-columns: 1fr; }
-  .answer-slip-card { margin-left: 36px; }
+  .answer-slip-card { margin-left: 72px; }
+  .answer-slip-banner { width: calc(100% + 40px); margin: 4px -16px 2px -24px; }
+  .answer-slip-strap { left: 36px; }
 }
 
 @media (max-width: 900px) {
@@ -2376,8 +2387,10 @@ input, select, textarea {
   .answer-slip-art { display: none; }
   .answer-slip-card { margin-left: 0; padding: 18px 16px; min-height: 0; }
   .answer-slip-panel { padding: 14px 12px; }
+  .answer-slip-banner { width: calc(100% + 24px); margin: 0 -12px; min-height: 96px; }
   .answer-slip-ribbon-svg { inset: 10px 0; height: calc(100% - 20px); }
   .answer-slip-strap { height: 78px; width: 28px; left: 10px; padding: 12px 0; }
+  .answer-slip-banner .money { font-size: 2rem; }
   .today-stat .meta { white-space: normal; }
   .today-coming-head { flex-wrap: wrap; }
   .today-coming-head h2 { border: 0; padding-right: 0; }

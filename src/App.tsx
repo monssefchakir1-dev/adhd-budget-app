@@ -336,19 +336,19 @@ function Today() {
       <div className="today-board">
         <section className="answer-slip" aria-label={t(lang, "answerSlip")}>
           <div className="answer-slip-art" aria-hidden="true">
-            <svg viewBox="0 0 280 480" fill="none">
-              <rect x="18" y="70" width="186" height="360" rx="44" transform="rotate(-18 111 250)" fill="#c49dcf" />
-              <rect x="36" y="28" width="198" height="384" rx="48" transform="rotate(-8 135 220)" fill="#ead6f1" />
-              <rect x="78" y="138" width="98" height="98" rx="18" fill="#f7edf8" stroke="#5c2f58" strokeWidth="5.2" />
-              <rect x="98" y="154" width="58" height="18" rx="4" fill="#5c2f58" opacity="0.55" />
-              <circle cx="106" cy="196" r="5.2" fill="#5c2f58" />
-              <circle cx="127" cy="196" r="5.2" fill="#5c2f58" />
-              <circle cx="148" cy="196" r="5.2" fill="#5c2f58" />
-              <circle cx="106" cy="216" r="5.2" fill="#5c2f58" />
-              <circle cx="127" cy="216" r="5.2" fill="#5c2f58" />
-              <circle cx="148" cy="216" r="5.2" fill="#5c2f58" />
-              <rect x="82" y="258" width="96" height="8" rx="4" fill="#5c2f58" opacity="0.42" />
-              <rect x="82" y="280" width="70" height="8" rx="4" fill="#5c2f58" opacity="0.28" />
+            <svg viewBox="0 0 250 480" fill="none">
+              <rect x="86" y="10" width="138" height="340" rx="36" transform="rotate(-8 155 180)" fill="#c49dce" />
+              <rect x="18" y="48" width="176" height="392" rx="42" transform="rotate(-3 106 244)" fill="#e6d0ee" />
+              <rect x="52" y="156" width="86" height="86" rx="16" fill="#f3e6f6" stroke="#5a2450" strokeWidth="5.2" />
+              <rect x="68" y="170" width="54" height="17" rx="4" fill="#5a2450" opacity="0.7" />
+              <circle cx="74" cy="206" r="4.8" fill="#5a2450" />
+              <circle cx="95" cy="206" r="4.8" fill="#5a2450" />
+              <circle cx="116" cy="206" r="4.8" fill="#5a2450" />
+              <circle cx="74" cy="226" r="4.8" fill="#5a2450" />
+              <circle cx="95" cy="226" r="4.8" fill="#5a2450" />
+              <circle cx="116" cy="226" r="4.8" fill="#5a2450" />
+              <rect x="54" y="266" width="84" height="8" rx="4" fill="#5a2450" opacity="0.52" />
+              <rect x="54" y="288" width="56" height="8" rx="4" fill="#5a2450" opacity="0.36" />
             </svg>
           </div>
           <div className="answer-slip-card">
@@ -360,11 +360,13 @@ function Today() {
             <div className="answer-slip-panel">
               <p className="answer-slip-kicker">{t(lang, "estimatedLeft")}</p>
               <div className="answer-slip-banner">
-                <svg className="answer-slip-ribbon-svg" viewBox="0 0 560 120" aria-hidden="true">
-                  <path d="M18 22 42 6h430l46 8-30 46 30 46-46 8H42L18 98z" fill="#5a1538" />
-                  <path d="M472 14h46l-30 46 30 46h-46l22-46z" fill="#3a0d24" />
-                  <path d="M18 22 42 6v108L18 98z" fill="#47122c" />
-                  <path d="M472 14h18l-16 46 16 46h-18l16-46z" fill="#6d2146" opacity="0.55" />
+                <svg className="answer-slip-ribbon-svg" viewBox="0 0 860 190" aria-hidden="true">
+                  <path d="M14 40 L48 20 H688 V170 H48 L14 150 Z" fill="#5b1538" />
+                  <path d="M14 40 L48 20 V170 L14 150 Z" fill="#45122a" />
+                  <path d="M688 20 L722 38 L722 152 L688 170 Z" fill="#3a0d24" />
+                  <path d="M722 34 H792 L842 78 L812 95 L842 112 L792 156 H722 Z" fill="#5b1538" />
+                  <path d="M792 34 L842 78 L812 95 L842 112 L792 156 L818 95 Z" fill="#4a1230" />
+                  <path d="M688 20 L722 38 L688 50 Z" fill="#74264c" opacity="0.4" />
                 </svg>
                 <p className="money">{money(figures.safe)}</p>
                 <span className="answer-slip-strap" aria-hidden="true">
@@ -443,12 +445,7 @@ function Today() {
           </span>
           <span className="today-coming-rule" aria-hidden="true" />
           <h2>{t(lang, "comingUp")}</h2>
-          {rows.length === 0 && (
-            <>
-              <span className="today-coming-rule" aria-hidden="true" />
-              <p className="lede">{t(lang, "nothingComingUp")}</p>
-            </>
-          )}
+          {rows.length === 0 && <p className="lede">{t(lang, "nothingComingUp")}</p>}
         </div>
         {rows.length > 0 && (
           <div className="today-upcoming">
