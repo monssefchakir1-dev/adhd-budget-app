@@ -336,19 +336,34 @@ function Today() {
       <div className="today-board">
         <section className="answer-slip" aria-label={t(lang, "answerSlip")}>
           <div className="answer-slip-art" aria-hidden="true">
-            <span className="answer-slip-sheet answer-slip-sheet-back" />
-            <span className="answer-slip-sheet answer-slip-sheet-front" />
-            <svg className="answer-slip-calc" viewBox="0 0 92 130" fill="none">
-              <rect x="4" y="4" width="74" height="74" rx="15" fill="#f4e8f6" stroke="#5a2450" strokeWidth="5" />
-              <rect x="17" y="16" width="48" height="14" rx="4" fill="#5a2450" opacity="0.72" />
-              <circle cx="23" cy="46" r="4.2" fill="#5a2450" />
-              <circle cx="41" cy="46" r="4.2" fill="#5a2450" />
-              <circle cx="59" cy="46" r="4.2" fill="#5a2450" />
-              <circle cx="23" cy="63" r="4.2" fill="#5a2450" />
-              <circle cx="41" cy="63" r="4.2" fill="#5a2450" />
-              <circle cx="59" cy="63" r="4.2" fill="#5a2450" />
-              <rect x="6" y="94" width="70" height="7" rx="3.5" fill="#5a2450" opacity="0.5" />
-              <rect x="6" y="112" width="44" height="7" rx="3.5" fill="#5a2450" opacity="0.34" />
+            <svg className="answer-slip-pages" viewBox="0 0 250 480" fill="none">
+              <path
+                d="M118 12C154 0 208 14 214 46C218 70 200 90 176 100L154 176C144 204 114 212 92 192L72 172C52 154 58 124 80 106L104 28C110 16 112 14 118 12Z"
+                fill="#bf9abb"
+              />
+              <path
+                d="M96 50C70 46 50 64 48 90L18 394C14 424 36 450 68 446L124 436C150 432 164 406 156 380L188 116C194 84 168 52 136 48Z"
+                fill="#e4c8de"
+              />
+              <path
+                d="M86 86C64 118 48 168 42 222"
+                stroke="#f7e6f3"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                opacity="0.45"
+              />
+            </svg>
+            <svg className="answer-slip-calc" viewBox="0 0 64 96" fill="none">
+              <rect x="3" y="3" width="46" height="50" rx="10" fill="#ead4ea" stroke="#5a2450" strokeWidth="3.2" />
+              <rect x="11" y="11" width="30" height="9" rx="2.5" fill="#5a2450" opacity="0.78" />
+              <circle cx="15" cy="31" r="2.5" fill="#5a2450" />
+              <circle cx="26" cy="31" r="2.5" fill="#5a2450" />
+              <circle cx="37" cy="31" r="2.5" fill="#5a2450" />
+              <circle cx="15" cy="42" r="2.5" fill="#5a2450" />
+              <circle cx="26" cy="42" r="2.5" fill="#5a2450" />
+              <circle cx="37" cy="42" r="2.5" fill="#5a2450" />
+              <path d="M6 68H50" stroke="#5a2450" strokeWidth="3" strokeLinecap="round" opacity="0.55" />
+              <path d="M6 82H34" stroke="#5a2450" strokeWidth="3" strokeLinecap="round" opacity="0.38" />
             </svg>
           </div>
           <div className="answer-slip-card">
@@ -359,14 +374,18 @@ function Today() {
             </p>
             <p className="answer-slip-kicker">{t(lang, "estimatedLeft")}</p>
             <div className="answer-slip-banner">
-                <svg className="answer-slip-ribbon-svg" viewBox="0 0 740 120" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M8 28 L40 20 L40 102 L8 92 Z" fill="#4a1430" />
-                  <path d="M24 20 H648 L688 34 L662 100 H24 Z" fill="#5c163a" />
-                  <path d="M24 20 H648 L688 34 L40 28 Z" fill="#7a2850" opacity="0.34" />
-                  <path d="M24 100 H662 L688 34 L688 46 L670 112 L662 116 H30 Z" fill="#3a0f26" />
-                  <path d="M648 34 L688 42 L662 100 L640 96 Z" fill="#2c0a1e" />
-                  <path d="M668 26 L722 18 L738 40 L716 60 L738 82 L714 104 L668 94 Z" fill="#5c163a" />
-                  <path d="M722 18 L738 40 L716 60 L738 82 L714 104 L728 60 Z" fill="#45122c" />
+                <svg className="answer-slip-ribbon-svg" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 22H800L786 98H0Z" fill="#5c163a" />
+                  <path d="M0 22H800L794 34H0Z" fill="#7a2c52" opacity="0.28" />
+                  <path d="M0 90H788L786 98L774 110H10Z" fill="#3a0f26" opacity="0.55" />
+                </svg>
+                <svg className="answer-slip-ribbon-fold" viewBox="0 0 72 120" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 22H26L50 28L38 58L52 90L28 98H0Z" fill="#5c163a" />
+                  <path d="M50 28L70 20L72 42L54 58L72 76L68 100L52 90L38 58Z" fill="#5a1538" />
+                  <path d="M50 28L70 20L72 42L54 58Z" fill="#743056" opacity="0.5" />
+                  <path d="M54 58L72 76L68 100L52 90Z" fill="#45122c" />
+                  <path d="M0 98H28L52 90L68 100L56 112L14 116L0 106Z" fill="#3a0f26" opacity="0.72" />
+                  <path d="M26 24L20 96" stroke="#2c0a1e" strokeWidth="2.2" opacity="0.32" />
                 </svg>
               <p className="money">{money(figures.safe)}</p>
               <span className="answer-slip-strap" aria-hidden="true">
