@@ -19,7 +19,7 @@ export const localeTag: Record<Lang, string> = {
 const dict = {
   en: {
     scoreLabel: "Your score this month",
-    trackSpending: "+ Track spending",
+    trackSpending: "+ Track Spending",
     setup: "Setup",
     home: "Home",
     today: "Today",

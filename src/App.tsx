@@ -190,7 +190,10 @@ export function App() {
       <nav className="side" aria-label="Planner">
         <div className="brand">
           <div className={`grade ${today.score}`} aria-label={today.score}>{today.score}</div>
-          <p className="brand-name">{t(lang, "appBrand")}</p>
+          <p className="brand-name">
+            <span>ADHD</span>
+            <span>Budget Planner</span>
+          </p>
           <span className="brand-rule" aria-hidden="true" />
         </div>
         <p className="score-label">{t(lang, "scoreLabel")}</p>
@@ -338,8 +341,21 @@ function Today() {
       <div className="today-board">
         <section className="answer-slip" aria-label={t(lang, "answerSlip")}>
           <div className="answer-slip-art" aria-hidden="true">
-            <span className="answer-slip-sheet back" />
-            <span className="answer-slip-sheet mid" />
+            <svg viewBox="0 0 168 300" fill="none">
+              <rect x="8" y="36" width="118" height="236" rx="28" transform="rotate(-12 67 154)" fill="#c4a8d0" />
+              <rect x="18" y="22" width="124" height="248" rx="30" transform="rotate(-5 80 146)" fill="#e6d4ec" />
+              <rect x="46" y="86" width="52" height="52" rx="9" fill="#f7eef8" stroke="#7d527c" strokeWidth="2.6" />
+              <rect x="55" y="95" width="34" height="11" rx="2.5" fill="#7d527c" opacity="0.5" />
+              <circle cx="60" cy="118" r="2.7" fill="#7d527c" />
+              <circle cx="72" cy="118" r="2.7" fill="#7d527c" />
+              <circle cx="84" cy="118" r="2.7" fill="#7d527c" />
+              <circle cx="60" cy="129" r="2.7" fill="#7d527c" />
+              <circle cx="72" cy="129" r="2.7" fill="#7d527c" />
+              <circle cx="84" cy="129" r="2.7" fill="#7d527c" />
+              <rect x="44" y="154" width="58" height="4.5" rx="2.2" fill="#7d527c" opacity="0.42" />
+              <rect x="44" y="168" width="44" height="4.5" rx="2.2" fill="#7d527c" opacity="0.32" />
+              <rect x="44" y="182" width="50" height="4.5" rx="2.2" fill="#7d527c" opacity="0.24" />
+            </svg>
           </div>
           <div className="answer-slip-card">
             <p className="answer-slip-title">
@@ -348,9 +364,15 @@ function Today() {
               <span />
             </p>
             <p className="answer-slip-kicker">{t(lang, "estimatedLeft")}</p>
-            <div className="answer-slip-ribbon">
-              <span className="answer-slip-clip" aria-hidden="true" />
-              <p className="money">{money(figures.safe)}</p>
+            <div className="answer-slip-banner">
+              <span className="answer-slip-strap" aria-hidden="true">
+                <i />
+                <i />
+              </span>
+              <div className="answer-slip-ribbon">
+                <p className="money">{money(figures.safe)}</p>
+              </div>
+              <span className="answer-slip-fold" aria-hidden="true" />
             </div>
             <p className="answer-slip-desc">{t(lang, "estimatedLeftSub")}</p>
             {!hasBudget && (
@@ -422,6 +444,7 @@ function Today() {
               <path d="m9 15 2 2 4-4" />
             </svg>
           </span>
+          <span className="today-coming-rule" aria-hidden="true" />
           <h2>{t(lang, "comingUp")}</h2>
           {rows.length === 0 && <p className="lede">{t(lang, "nothingComingUp")}</p>}
         </div>
