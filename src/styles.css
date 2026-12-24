@@ -2454,9 +2454,9 @@ input, select, textarea {
 .actions button:not(.add) {
   color: var(--text);
 }
-.premium-hero,
+.premium-hero:not(.today-hero),
 .home-hero,
-.premium-panel,
+.premium-panel:not(.today-coming),
 .premium-item,
 .home-progress,
 .home-premium .donut-card,
@@ -2484,9 +2484,9 @@ input, select, textarea {
 .night .home-kpi.tone-in { background: var(--tone-in-night); }
 .night .yearly-premium .home-kpi.tone-out,
 .night .home-kpi.tone-out { background: var(--tone-out-night); }
-.night .premium-hero,
+.night .premium-hero:not(.today-hero),
 .night .home-hero,
-.night .premium-panel,
+.night .premium-panel:not(.today-coming),
 .night .premium-item,
 .night .home-progress,
 .night .home-premium .donut-card,
@@ -2495,4 +2495,18 @@ input, select, textarea {
 .night .sheet,
 .night .premium-sheet {
   background: #3a2e33;
+}
+
+/* Today keeps the mockup peach greeting and lavender Coming Up after the shared ivory cards. */
+.today-hero.premium-hero {
+  background: #f6c2b8;
+}
+.today-coming.premium-panel {
+  background: #f4e8f4;
+}
+.night .today-hero.premium-hero {
+  background: #5a3044;
+}
+.night .today-coming.premium-panel {
+  background: #3a2a38;
 }
